@@ -10,7 +10,14 @@ buttons.forEach(button =>{
                 current_player="X";
             }
         }
-        CheckWin();
+        if(CheckWin("X")){
+            document.getElementById("message").textContent="X wins"
+        }else if(CheckWin("O")){
+            document.getElementById("message").textContent="O wins"
+        }
+        else if(!winPatterns.some()){
+            document.getElementById("message").textContent="Draw"
+        }
     })
 
 })
@@ -21,12 +28,15 @@ restart.addEventListener("click",()=>{
         document.getElementById("message").textContent="";
     })
 })
-function CheckWin(){
-    const row1=document.querySelectorAll(".cell[data-row='0']");
-    let text=Array.from(row1).map(button=>button.textContent);
-    const Xwin=text.every(txt=>txt==="X")
-    const Owin=text.every(txt=>txt==="O")
-    if(Xwin || Owin){
-        document.getElementById("message").textContent=text[0]+" wins"
-    }
+const winPatterns=[
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+]
+
+function CheckWin(player){
+    return winPatterns.some(pattern =>{
+        return pattern.every(index=>buttons[index].textContent===player)
+    })
 }
+
