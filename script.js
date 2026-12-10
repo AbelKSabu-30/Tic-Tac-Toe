@@ -12,11 +12,12 @@ buttons.forEach(button =>{
         }
         if(CheckWin("X")){
             document.getElementById("message").textContent="X wins"
+            return;
         }else if(CheckWin("O")){
             document.getElementById("message").textContent="O wins"
-        }
-        else if(!winPatterns.some()){
-            document.getElementById("message").textContent="Draw"
+            return;
+        }else if(CheckDraw()){
+            document.getElementById("message").textContent="It's a Draw!"
         }
     })
 
@@ -38,5 +39,8 @@ function CheckWin(player){
     return winPatterns.some(pattern =>{
         return pattern.every(index=>buttons[index].textContent===player)
     })
+}
+function CheckDraw(){
+    return Array.from(buttons).every(btn=>btn.textContent!=="")
 }
 

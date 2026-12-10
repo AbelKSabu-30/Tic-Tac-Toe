@@ -32,3 +32,8 @@ h1{
     font-size: large;
     cursor: pointer;
 }
+#message{
+    color: #fff;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: larger;
+}
