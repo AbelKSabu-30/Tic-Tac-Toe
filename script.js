@@ -12,10 +12,24 @@ buttons.forEach(button =>{
         }
         if(CheckWin("X")){
             document.getElementById("message").textContent="X wins"
-            return;
+            const win=winPatterns.find(pattern=>
+                pattern.every(index=>buttons[index].textContent==="X")
+            )
+            if(win){
+                win.forEach(index=>{
+                    buttons[index].style.backgroundColor="#6fc95f"
+                })
+            }
         }else if(CheckWin("O")){
             document.getElementById("message").textContent="O wins"
-            return;
+            const win=winPatterns.find(pattern=>
+                pattern.every(index=>buttons[index].textContent==="O")
+            )
+            if(win){
+                win.forEach(index=>{
+                    buttons[index].style.backgroundColor="#6fc95f"
+                })
+            }
         }else if(CheckDraw()){
             document.getElementById("message").textContent="It's a Draw!"
         }
@@ -27,6 +41,7 @@ restart.addEventListener("click",()=>{
     buttons.forEach(button=>{
         button.textContent="";
         document.getElementById("message").textContent="";
+        button.style.backgroundColor="#fff"
     })
 })
 const winPatterns=[
